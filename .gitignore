@@ -1,0 +1,6 @@
+config.local.php
+uploads/pq/*
+!uploads/pq/.gitkeep
+uploads/handouts/*
+!uploads/handouts/.htaccess
+!uploads/handouts/.gitkeep
