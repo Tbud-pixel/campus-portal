@@ -1,0 +1,11 @@
+DROP DATABASE IF EXISTS campus_portal; CREATE DATABASE campus_portal; USE campus_portal;
+CREATE TABLE users(user_id INT AUTO_INCREMENT PRIMARY KEY, full_name VARCHAR(100) NOT NULL, index_no VARCHAR(30) UNIQUE, phone VARCHAR(15) NOT NULL, password_hash VARCHAR(255) NOT NULL, role ENUM('Student','Admin') NOT NULL DEFAULT 'Student');
+CREATE TABLE courses(course_id INT AUTO_INCREMENT PRIMARY KEY, code VARCHAR(15) NOT NULL UNIQUE, title VARCHAR(120) NOT NULL);
+CREATE TABLE handouts(handout_id INT AUTO_INCREMENT PRIMARY KEY, course_id INT NOT NULL, title VARCHAR(150) NOT NULL, price DECIMAL(8,2) NOT NULL, file_path VARCHAR(200), FOREIGN KEY(course_id) REFERENCES courses(course_id));
+CREATE TABLE purchases(purchase_id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, handout_id INT NOT NULL, amount DECIMAL(8,2) NOT NULL, status ENUM('Pending','Paid') DEFAULT 'Pending', paid_at DATETIME NULL, FOREIGN KEY(user_id) REFERENCES users(user_id), FOREIGN KEY(handout_id) REFERENCES handouts(handout_id));
+CREATE TABLE past_questions(pq_id INT AUTO_INCREMENT PRIMARY KEY, course_id INT NOT NULL, exam_year YEAR NOT NULL, semester TINYINT NOT NULL, file_path VARCHAR(200), FOREIGN KEY(course_id) REFERENCES courses(course_id));
+CREATE TABLE lecturers(lecturer_id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, phone VARCHAR(15) NOT NULL, office VARCHAR(60), hours VARCHAR(80), status ENUM('Available','In class','Away') DEFAULT 'Available', updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP);
+CREATE TABLE sms_log(sms_id INT AUTO_INCREMENT PRIMARY KEY, phone VARCHAR(15), message TEXT, provider VARCHAR(15), sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+INSERT INTO courses(code,title) VALUES('ICT231','Software Engineering'),('ICT221','Databases');
+INSERT INTO handouts(course_id,title,price) VALUES(1,'SE Week 1-4 Handout',10),(2,'SQL Joins Notes',8);
+INSERT INTO lecturers(name,phone,office,hours,status) VALUES('Dr. Mensah','233244000001','Block A 12','Mon-Wed 10-2','Available'),('Mr. Owusu','233244000002','Block B 04','Tue-Thu 1-4','In class');
