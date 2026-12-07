@@ -1,5 +1,5 @@
 # Test Plan & Results — CampusHub
-**Tester (current):** ________  **Date:** ________  **Environment:** XAMPP, PHP 8.x, MySQL, Chrome (phone + laptop)
+**Tester (current): ** Malachi  **Date: ** 7th December 2026 **Environment: ** XAMPP, PHP 8.x, MySQL, Chrome (phone + laptop)
 
 ## 1. Scope & approach
 - **Unit (automated):** helper functions in `functions.php` via `php tests/run_tests.php`.
@@ -19,9 +19,18 @@
 
 **Result (paste real output of `php tests/run_tests.php`):**
 ```
-(paste here)
+Run on: 7 December 2026, PHP 8.x (XAMPP), command: php tests/run_tests.php
+PASS phone 0244123456
+PASS phone +233...
+PASS phone invalid
+PASS receipt text
+PASS escape html
+PASS receipt has index ref
+PASS pay instructions
+Result: 7 of 7 passed, 0 failed
+
 ```
-CI run link: ________ (GitHub Actions)
+CI run link: https://github.com/Tbud-pixel/campus-portal/actions (GitHub Actions)
 
 ## 3. Manual test cases
 Fill **Actual** and **Status** (Pass/Fail) while testing.
