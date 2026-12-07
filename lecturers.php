@@ -1,0 +1,3 @@
+<?php require 'header.php'; $q='%'.($_GET['q']??'').'%'; $rows=db_all($conn,"SELECT * FROM lecturers WHERE name LIKE ? ORDER BY status",'s',[$q]);
+?><h2>Lecturers</h2><form><input name="q" placeholder="Search name" value="<?=e($_GET['q']??'')?>"> <button>Search</button></form>
+<table><tr><th>Name</th><th>Status</th><th>Office</th><th>Hours</th><th>Phone</th></tr><?php foreach($rows as $r){ ?><tr><td><?=e($r['name'])?></td><td class="<?=$r['status']==='Available'?'ok':''?>"><?=e($r['status'])?></td><td><?=e($r['office'])?></td><td><?=e($r['hours'])?></td><td><a href="tel:+<?=e($r['phone'])?>">+<?=e($r['phone'])?></a></td></tr><?php } ?></table></main></body></html>
