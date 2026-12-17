@@ -8,11 +8,12 @@ Replace Member A–E with real names. Each member must be able to explain and de
 
 | Member | Name | Module | Requirements | Branch | PR reviewed by |
 |---|---|---|---|---|---|
-| A | ________ | Foundation & Authentication | FR-1, FR-2, FR-3 | `feature/foundation-auth` | Member B |
-| B | ________ | Handouts & Payments | FR-4, FR-5, FR-5a, FR-7 | `feature/handouts-payments` | Member C |
-| C | ________ | SMS Service, Testing & CI | FR-6 | `feature/sms-testing-ci` | Member A |
-| D | ________ | Past Questions & Requirements Documents | FR-8 | `feature/past-questions-docs` | Member E |
-| E | ________ | Lecturers & Admin Panel | FR-9, FR-10, FR-11, FR-12 | `feature/lecturers-admin` | Member D |
+| A | Tabiri Bright (Tbud-pixel) | Foundation & Authentication | FR-1, FR-2, FR-3 | `feature/foundation-auth` | Prince Baeta |
+| B | Prince Baeta (Prince-Baeta) | Handouts & Payments | FR-4, FR-5, FR-5a, FR-7 | `feature/handouts-payments` | Bimbali Malachi |
+| C | Bimbali Malachi (Malachi700) | SMS Service, Testing & CI | FR-6 | `feature/sms-testing-ci` | Tabiri Bright |
+| D | Mawuli Kwame Agbo (MAWULI925) | Past Questions & Requirements Documents | FR-8 | `feature/past-questions-docs` | Akum Lydia |
+| E | Akum Lydia (Odeneho233) | Lecturers & Admin Panel | FR-9, FR-10, FR-11, FR-12 | `feature/lecturers-admin` | Mawuli Kwame Agbo |
+
 
 ## 2. Merge order
 1. **Member A** merges first (foundation: config, layout, login). Everything else needs it.
